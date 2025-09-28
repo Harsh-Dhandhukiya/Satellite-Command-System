@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- Defines the Console Appender which outputs logs to the system console -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <!--
+                Defines the pattern for the log messages.
+                %d{HH:mm:ss.SSS} - Timestamp
+                [%t] - Thread name
+                %-5level - Log level (INFO, ERROR, etc.)
+                %logger{36} - Logger name (usually the class name)
+                %msg%n - The actual log message followed by a new line
+            -->
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <!--
+            Configures the root logger. All loggers in the application will inherit this configuration.
+            It is set to the 'info' level, meaning it will capture INFO, WARN, ERROR, and FATAL messages.
+        -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>
